@@ -1,0 +1,14 @@
+# ── Зависимости ──
+node_modules/
+
+# ── Сборка ──
+client/dist/
+
+# ── Данные и секреты ──
+data/
+.env
+*.log
+
+# ── Служебное ──
+.DS_Store
+Thumbs.db

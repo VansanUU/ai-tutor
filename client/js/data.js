@@ -1,0 +1,193 @@
+// ===== Каталог модулей (по образцу ЕГЭ Booster: темы устной и письменной части) =====
+export const MODULES = [
+  {
+    id: "health",
+    icon: "🩺",
+    title: "Health",
+    desc: "Здоровый образ жизни, визит к врачу, спорт и привычки",
+    theory:
+      "Present Perfect vs Past Simple:\n• Present Perfect (have/has + V3) — результат к настоящему моменту: I have already seen the doctor.\n• Past Simple — законченное время со словом-маркером: I saw the doctor yesterday.\nМаркеры Present Perfect: already, just, yet, ever, never, since, for.",
+    exercises: [
+      {
+        id: "h-quiz",
+        type: "quiz",
+        title: "Выберите правильный вариант",
+        task: "I ___ to the gym twice this week.",
+        options: ["have been", "was", "am", "will be"],
+        answer: 0,
+        explain: "Со словами-маркерами периода, который ещё не закончился (this week), используется Present Perfect.",
+      },
+      {
+        id: "h-gap",
+        type: "enter_gap",
+        title: "Впишите слово",
+        task: "The doctor gave me a ___ for antibiotics.",
+        answers: ["prescription"],
+        explain: "give a prescription — выписать рецепт.",
+      },
+      {
+        id: "h-match",
+        type: "match",
+        title: "Сопоставьте слова и переводы",
+        pairs: [
+          { left: "recovery", right: "выздоровление" },
+          { left: "work out", right: "тренироваться" },
+          { left: "prescription", right: "рецепт (мед.)" },
+          { left: "healthy lifestyle", right: "здоровый образ жизни" },
+        ],
+      },
+      {
+        id: "h-flash",
+        type: "flashcards",
+        title: "Карточки: лексика темы",
+        cards: [
+          { front: "recovery", back: "выздоровление, восстановление" },
+          { front: "work out", back: "тренироваться" },
+          { front: "well-being", back: "самочувствие, благополучие" },
+        ],
+      },
+      {
+        id: "h-essay",
+        type: "essay",
+        title: "Эссе (мин. 40 слов)",
+        task: "Some people think sport is only for professional athletes. What is your opinion?",
+        minWords: 40,
+      },
+    ],
+  },
+  {
+    id: "school",
+    icon: "🎒",
+    title: "School",
+    desc: "Школьные будни, предметы, экзамены и учёба",
+    theory:
+      "Модальные глаголы must / have to / should:\n• must — сильная необходимость или запрет (mustn't): You must hand in the essay on time.\n• have to — необходимость из обстоятельств: I have to revise for the exam.\n• should — совет: You should start revising early.",
+    exercises: [
+      {
+        id: "s-quiz",
+        type: "quiz",
+        title: "Выберите правильный вариант",
+        task: "You ___ start revising early — the exam is in two weeks.",
+        options: ["should", "mustn't", "don't have to", "can't"],
+        answer: 0,
+        explain: "should выражает совет.",
+      },
+      {
+        id: "s-gap",
+        type: "enter_gap",
+        title: "Впишите слово",
+        task: "The ___ of our school includes maths, English and science.",
+        answers: ["curriculum"],
+        explain: "curriculum — учебная программа.",
+      },
+      {
+        id: "s-match",
+        type: "match",
+        title: "Сопоставьте слова и переводы",
+        pairs: [
+          { left: "deadline", right: "крайний срок" },
+          { left: "revise", right: "повторять материал" },
+          { left: "curriculum", right: "учебная программа" },
+          { left: "term", right: "семестр" },
+        ],
+      },
+      {
+        id: "s-essay",
+        type: "essay",
+        title: "Эссе (мин. 40 слов)",
+        task: "Should students wear a school uniform? Express your opinion.",
+        minWords: 40,
+      },
+    ],
+  },
+  {
+    id: "technologies",
+    icon: "💻",
+    title: "Science and Technologies",
+    desc: "Наука, гаджеты, интернет и технологии будущего",
+    theory:
+      "Future Simple vs going to:\n• will + V1 — спонтанное решение или предсказание: Technology will change education.\n• be going to — план или очевидный признак: Look at those clouds — it is going to rain.\n• Present Continuous — договорённость: I am meeting the tutor tomorrow.",
+    exercises: [
+      {
+        id: "t-quiz",
+        type: "quiz",
+        title: "Выберите правильный вариант",
+        task: "Look! The robot ___ fall off the table.",
+        options: ["is going to", "will", "would", "shall"],
+        answer: 0,
+        explain: "Очевидный признак будущего — be going to.",
+      },
+      {
+        id: "t-gap",
+        type: "enter_gap",
+        title: "Впишите слово",
+        task: "The discovery of penicillin was a real ___ in medicine.",
+        answers: ["breakthrough"],
+        explain: "breakthrough — прорыв.",
+      },
+      {
+        id: "t-match",
+        type: "match",
+        title: "Сопоставьте слова и переводы",
+        pairs: [
+          { left: "device", right: "устройство" },
+          { left: "artificial intelligence", right: "искусственный интеллект" },
+          { left: "breakthrough", right: "прорыв" },
+          { left: "browse", right: "просматривать" },
+        ],
+      },
+      {
+        id: "t-essay",
+        type: "essay",
+        title: "Эссе (мин. 40 слов)",
+        task: "Can artificial intelligence replace human teachers? Give your opinion.",
+        minWords: 40,
+      },
+    ],
+  },
+  {
+    id: "travelling",
+    icon: "✈️",
+    title: "Travelling",
+    desc: "Туризм, путешествия, аэропорт и культуры стран",
+    theory:
+      "Артикли с географическими именами:\n• the — реки, океаны, горные цепи, группы островов: the Volga, the Alps.\n• нулевой артикль — континенты, страны, города, отдельные горы и озёра: Europe, Lake Baikal, Elbrus.\nИсключения: the Netherlands, the USA, the UK.",
+    exercises: [
+      {
+        id: "tr-quiz",
+        type: "quiz",
+        title: "Выберите правильный вариант",
+        task: "We spent a week in ___ Netherlands last spring.",
+        options: ["the", "a", "an", "—"],
+        answer: 0,
+        explain: "Название страны с островной группой — the Netherlands.",
+      },
+      {
+        id: "tr-gap",
+        type: "enter_gap",
+        title: "Впишите слово",
+        task: "Our first ___ is Rome, then we fly to Paris.",
+        answers: ["destination"],
+        explain: "destination — место назначения.",
+      },
+      {
+        id: "tr-match",
+        type: "match",
+        title: "Сопоставьте слова и переводы",
+        pairs: [
+          { left: "sightseeing", right: "осмотр достопримечательностей" },
+          { left: "journey", right: "поездка" },
+          { left: "destination", right: "место назначения" },
+          { left: "accommodation", right: "жильё, размещение" },
+        ],
+      },
+      {
+        id: "tr-essay",
+        type: "essay",
+        title: "Эссе (мин. 40 слов)",
+        task: "Some people prefer package tours, others travel on their own. Discuss.",
+        minWords: 40,
+      },
+    ],
+  },
+];
