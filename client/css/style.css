@@ -25,7 +25,13 @@
 
 * { box-sizing: border-box; }
 
-html, body::before {
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Лента-флаг Union Jack (фирменный элемент Olesya.English) */
+body::before {
   content: '';
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -35,11 +41,7 @@ html, body::before {
     var(--primary) 0 25%, #fff 25% 33.3%, var(--red) 33.3% 41.6%,
     #fff 41.6% 50%, var(--primary) 50% 75%, #fff 75% 83.3%,
     var(--red) 83.3% 91.6%, #fff 91.6% 100%);
-}
-
-body {
-  margin: 0;
-  padding: 0;
+  pointer-events: none;
 }
 
 body {
