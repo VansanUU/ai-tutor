@@ -39,6 +39,7 @@ function renderTopnav() {
   const items = [
     { label: "Главная", route: { name: "home" } },
     { label: "Прогресс", route: { name: "profile" } },
+    { label: "О преподавателе", route: { name: "about" } },
   ];
   topnav.innerHTML = "";
   items.forEach((it) => {

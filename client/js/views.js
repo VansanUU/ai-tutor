@@ -19,6 +19,7 @@ export function renderRoute(route, navigate) {
   if (route.name === "home") renderHome(navigate);
   else if (route.name === "module") renderModule(route.id, navigate);
   else if (route.name === "profile") renderProfile(navigate);
+  else if (route.name === "about") renderAbout();
 }
 
 function heroBlock(navigate) {
@@ -26,10 +27,10 @@ function heroBlock(navigate) {
   const hero = document.createElement("section");
   hero.className = "hero";
   hero.innerHTML = `
-    <h1>Подготовка к ЕГЭ<br>с AI-репетитором</h1>
-    <p>Интерактивные модули по темам экзамена, мгновенная проверка заданий и персональный разбор ошибок от искусственного интеллекта.</p>
+    <h1>Olesya.English<br>AI-тренажёр ЕГЭ</h1>
+    <p>Интерактивные модули по темам экзамена, мгновенная проверка и разбор ошибок. Курс построен на методике Олеси Чернявской, кандидата филологических наук.</p>
     <div class="hero__actions">
-      <button class="btn btn--primary" data-nav="module-health">Начать: модуль Health</button>
+      <button class="btn btn--primary" data-nav="module-health">Начать бесплатно</button>
       <button class="btn btn--ghost" data-nav="profile" style="color:#c7d2fe;border-color:rgba(199,210,254,.35)">Мой прогресс</button>
     </div>
     <div class="hero__stats">
@@ -252,6 +253,76 @@ function buildTocCard(mod) {
   return card;
 }
 
+function renderAbout() {
+  view.innerHTML = "";
+
+  const back = document.createElement("button");
+  back.className = "back-link";
+  back.textContent = "← На главную";
+  back.addEventListener("click", () => navigate({ name: "home" }));
+  view.appendChild(back);
+
+  const head = document.createElement("div");
+  head.className = "module-head";
+  head.innerHTML = `
+    <h2>О преподавателе</h2>
+    <p>Olesya.English — школа английского языка Олеси Чернявской</p>
+  `;
+  view.appendChild(head);
+
+  const bio = document.createElement("div");
+  bio.className = "about-card";
+  bio.innerHTML = `
+    <h3 class="about-card__title">Олеся Чернявская</h3>
+    <p class="about-card__lead">Филолог, кандидат филологических наук, старший преподаватель КФУ им. В. И. Вернадского. 20+ лет преподаю английский и готовлю к экзаменам — от ОГЭ до IELTS и TOEFL.</p>
+    <p class="about-card__text">Этот AI-тренажёр построен на методических принципах моей школы: каждая тема разбирается от теории к практике, ошибки анализируются сразу, а лексика закрепляется карточками и эссе.</p>
+  `;
+  view.appendChild(bio);
+
+  const title = document.createElement("h2");
+  title.className = "section-title";
+  title.textContent = "Образование и квалификация";
+  view.appendChild(title);
+
+  const grid = document.createElement("div");
+  grid.className = "profile-grid";
+  const certs = [
+    { t: "Диплом филолога", s: "ТНУ им. В. И. Вернадского · 2003" },
+    { t: "Кандидат филологических наук", s: "Дисс. совет КФУ и СОГУ · 2026" },
+    { t: "Повышение квалификации", s: "МГИМО · 2017" },
+    { t: "TESOL / TEFL", s: "Сертификат преподавателя английского" },
+    { t: "Квалификация", s: "КФУ им. В. И. Вернадского" },
+    { t: "Повышение квалификации", s: "ССГУ им. К.Л. Хетайгурова · 2023, 2025 · АПКиПП · 2025" },
+  ];
+  certs.forEach((c) => {
+    const el = document.createElement("div");
+    el.className = "stat-card";
+    el.innerHTML = `<b style="font-size:16px;line-height:1.35">${c.t}</b><span>${c.s}</span>`;
+    grid.appendChild(el);
+  });
+  view.appendChild(grid);
+
+  const t2 = document.createElement("h2");
+  t2.className = "section-title";
+  t2.textContent = "Принципы школы Olesya.English";
+  view.appendChild(t2);
+
+  const principles = document.createElement("div");
+  principles.className = "profile-grid";
+  const items = [
+    { icon: "📚", t: "От теории к практике", s: "Каждая тема начинается с правила и сразу закрепляется заданиями в формате экзамена." },
+    { icon: "🔍", t: "Разбор каждой ошибки", s: "AI-репетитор объясняет, почему ответ неверный, и даёт правильную логику рассуждения." },
+    { icon: "🔁", t: "Лексика на повторе", s: "Карточки, сопоставления и эссе — слова возвращаются до полного закрепления." },
+    { icon: "🎯", t: "Формат ЕГЭ", s: "Задания повторяют структуру экзамена: тесты, пропуски, эссе с linking words." },
+  ];
+  items.forEach((c) => {
+    const el = document.createElement("div");
+    el.className = "stat-card";
+    el.innerHTML = `<div style="font-size:26px;margin-bottom:6px">${c.icon}</div><b style="font-size:15px">${c.t}</b><span>${c.s}</span>`;
+    grid.appendChild(el);
+  });
+  view.appendChild(principles);
+}
 function renderProfile(navigate) {
   const st = getState();
   const tp = totalProgress();
