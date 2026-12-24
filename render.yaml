@@ -1,5 +1,7 @@
-# Render Blueprint: деплой AI Tutor одной кнопкой
+# Render Blueprint: деплой AI Tutor
 # https://render.com/docs/blueprint-spec
+# Free tier: без persistent disk — SQLite живёт до рестарта/редеплоя.
+# Для постоянных данных: поднимите plan до starter и верните блок disk (см. git history).
 services:
   - type: web
     name: ai-tutor
@@ -21,7 +23,3 @@ services:
         value: ""
       - key: AI_API_KEY
         sync: false              # значение вводится вручную в дашборде, не хранится в git
-    disk:                        # persistent disk: SQLite переживёт рестарты
-      name: ai-tutor-data
-      mountPath: /opt/render/project/src/data
-      sizeGB: 1
