@@ -1053,21 +1053,72 @@ h1, h2, h3, .hero h1, .module-head h2, .results-card__score, .brand__text {
   background: rgba(1, 33, 105, 0.75);
 }
 
-.cert-card__scan.is-zoomed {
+.cert-card__zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(1, 33, 105, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.cert-card__zoom:hover {
+  background: #fff;
+  transform: scale(1.1);
+}
+
+.cert-card__zoom:active { transform: scale(0.96); }
+
+/* Полноэкранный просмотр — отдельный слой на body, не влияет на сетку карточек */
+.lightbox {
   position: fixed;
   inset: 0;
-  z-index: 80;
-  height: auto;
-  cursor: zoom-out;
-  background-color: rgba(15, 23, 42, 0.94) !important;
-  background-size: contain;
-  background-position: center;
+  z-index: 90;
+  background: rgba(15, 23, 42, 0.94);
+  display: none;
+  place-items: center;
+  padding: 30px;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
 }
 
-.cert-card__scan.is-zoomed:hover::after { content: none; }
+.lightbox.is-open { display: grid; }
+
+.lightbox__stage {
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.lightbox__close:hover { background: rgba(255, 255, 255, 0.28); }
 
 .cert-card__body {
   padding: 16px 18px 18px;

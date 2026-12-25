@@ -253,6 +253,32 @@ function buildTocCard(mod) {
   return card;
 }
 
+let lightboxEl = null;
+function openLightbox(src, alt) {
+  if (!lightboxEl) {
+    lightboxEl = document.createElement("div");
+    lightboxEl.className = "lightbox";
+    lightboxEl.innerHTML = `
+      <button type="button" class="lightbox__close" title="Закрыть" aria-label="Закрыть">✕</button>
+      <div class="lightbox__stage" role="img"></div>
+    `;
+    lightboxEl.addEventListener("contextmenu", (e) => e.preventDefault());
+    document.body.appendChild(lightboxEl);
+    lightboxEl.querySelector(".lightbox__close").addEventListener("click", closeLightbox);
+    lightboxEl.addEventListener("click", (e) => { if (e.target === lightboxEl) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+  }
+  const stage = lightboxEl.querySelector(".lightbox__stage");
+  stage.style.backgroundImage = `url("${src}")`;
+  stage.setAttribute("aria-label", alt || "");
+  lightboxEl.classList.add("is-open");
+}
+function closeLightbox() {
+  if (lightboxEl) {
+    lightboxEl.classList.remove("is-open");
+    lightboxEl.querySelector(".lightbox__stage").style.backgroundImage = "";
+  }
+}
 function renderAbout() {
   view.innerHTML = "";
 
@@ -306,7 +332,7 @@ function renderAbout() {
     const card = document.createElement("article");
     card.className = "cert-card";
     card.innerHTML = `
-      <div class="cert-card__scan" style="background-image:url('')" data-full="${c.img}" title="${c.alt}"><img src="${c.img}" alt="" loading="lazy" draggable="false" oncontextmenu="return false" style="opacity:0;pointer-events:none" /></div>
+      <div class="cert-card__scan" style="background-image:url('')" role="img" aria-label="${c.alt}"><button type="button" class="cert-card__zoom" data-full="${c.img}" title="Увеличить" aria-label="Увеличить ${c.alt}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.5-4.5"></path><path d="M11 8v6M8 11h6"></path></svg></button></div>
       <div class="cert-card__body">
         <h3 class="cert-card__title">${c.title}</h3>
         <p class="cert-card__meta">${c.meta}</p>
@@ -314,19 +340,10 @@ function renderAbout() {
       </div>
     `;
     const scan = card.querySelector(".cert-card__scan");
-    scan.addEventListener("click", () => {
-      if (scan.classList.contains("is-zoomed")) {
-        scan.classList.remove("is-zoomed");
-        scan.style.removeProperty("background-image");
-      } else {
-        // Закрываем все открытые прежде
-        view.querySelectorAll(".cert-card__scan.is-zoomed").forEach((z) => { z.classList.remove("is-zoomed"); z.style.removeProperty("background-image"); });
-        scan.style.setProperty("background-image", `url("${scan.dataset.full}")`);
-        scan.classList.add("is-zoomed");
-      }
-    });
+    const zoomBtn = card.querySelector(".cert-card__zoom");
+    zoomBtn.addEventListener("click", () => openLightbox(zoomBtn.dataset.full, c.alt));
     scan.addEventListener("contextmenu", (e) => e.preventDefault());
-    grid.appendChild(card);
+    zoomBtn.addEventListener("contextmenu", (e) => e.preventDefault());grid.appendChild(card);
   });
   view.appendChild(grid);
 
