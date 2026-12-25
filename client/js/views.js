@@ -332,7 +332,7 @@ function renderAbout() {
     const card = document.createElement("article");
     card.className = "cert-card";
     card.innerHTML = `
-      <div class="cert-card__scan" style="background-image:url('')" role="img" aria-label="${c.alt}"><button type="button" class="cert-card__zoom" data-full="${c.img}" title="Увеличить" aria-label="Увеличить ${c.alt}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.5-4.5"></path><path d="M11 8v6M8 11h6"></path></svg></button></div>
+      <div class="cert-card__scan" style="background-image:url('${c.img}')" role="img" aria-label="${c.alt}"><button type="button" class="cert-card__zoom" data-full="${c.img}" title="Увеличить" aria-label="Увеличить ${c.alt}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.5-4.5"></path><path d="M11 8v6M8 11h6"></path></svg></button></div>
       <div class="cert-card__body">
         <h3 class="cert-card__title">${c.title}</h3>
         <p class="cert-card__meta">${c.meta}</p>
