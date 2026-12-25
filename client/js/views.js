@@ -279,33 +279,50 @@ function renderAbout() {
   `;
   view.appendChild(bio);
 
-  const title = document.createElement("h2");
-  title.className = "section-title";
-  title.textContent = "Образование и квалификация";
-  view.appendChild(title);
+  const t2 = document.createElement("h2");
+  t2.className = "section-title";
+  t2.textContent = "Дипломы и сертификаты";
+  view.appendChild(t2);
+
+  const lead = document.createElement("p");
+  lead.className = "certs-lead";
+  lead.textContent = "Оригиналы документов покажу на пробном уроке, сканы пришлю по запросу в Telegram.";
+  view.appendChild(lead);
+
+  const certs = [
+    { img: "https://static.tildacdn.com/tild3661-6631-4562-a135-616639636661/diplom.JPG", alt: "Диплом ТНУ им. Вернадского", title: "Диплом филолога", meta: "ТНУ им. В. И. Вернадского · 2003", text: "Филологический факультет. Квалификация: «филолог, преподаватель английского, немецкого языков и литературы»." },
+    { img: "https://static.tildacdn.com/tild3065-6337-4561-b435-653966613534/kandidat.jpg", alt: "Диплом кандидата наук", title: "Кандидат филологических наук", meta: "Дисс. совет КФУ и СОГУ · 2026", text: "Учёная степень по теории языка. Научный руководитель — д. ф. н. Н. Н. Кислицына." },
+    { img: "https://static.tildacdn.com/tild6631-6332-4335-a362-303666363838/mgimo_2017.jpg", alt: "Удостоверение МГИМО", title: "Повышение квалификации", meta: "МГИМО · 2017", text: "Программа повышения квалификации по преподаванию английского языка." },
+    { img: "https://static.tildacdn.com/tild3764-3265-4430-b438-333665323330/IMG_20261020_103856.jpg", alt: "Сертификат TESOL/TEFL", title: "TESOL / TEFL", meta: "Сертификат преподавателя английского", text: "Квалификация преподавания английского как иностранного: методика и практика занятий со студентами из разных стран." },
+    { img: "https://static.tildacdn.com/tild3237-6333-4034-b531-346534616633/kfu_2020.jpg", alt: "Удостоверение КФУ", title: "Удостоверение повышения квалификации", meta: "КФУ им. В. И. Вернадского", text: "Иностранная филология (германская)." },
+    { img: "https://static.tildacdn.com/tild3066-3932-4630-b365-313036653732/vladikav_2023.jpg", alt: "Удостоверение ССГУ", title: "Повышение квалификации", meta: "ССГУ им. К.Л. Хетайгурова · 2023", text: "Лингвистика XXI века: направления, методы, перспективы развития." },
+    { img: "https://static.tildacdn.com/tild3930-3238-4239-a264-363463626636/vladikav_2025.jpg", alt: "Удостоверение ССГУ", title: "Повышение квалификации", meta: "ССГУ им. К.Л. Хетайгурова · 2025", text: "Современные процессы в филологической науке: теоретические и прикладные аспекты." },
+    { img: "https://static.tildacdn.com/tild6439-3431-4435-b366-333364373733/rostov_2025.jpg", alt: "Удостоверение АПКиПП", title: "Повышение квалификации", meta: "АПКиПП · 2025", text: "Подготовка экспертов по проверке работ ЕГЭ по английскому языку." },
+  ];
 
   const grid = document.createElement("div");
-  grid.className = "profile-grid";
-  const certs = [
-    { t: "Диплом филолога", s: "ТНУ им. В. И. Вернадского · 2003" },
-    { t: "Кандидат филологических наук", s: "Дисс. совет КФУ и СОГУ · 2026" },
-    { t: "Повышение квалификации", s: "МГИМО · 2017" },
-    { t: "TESOL / TEFL", s: "Сертификат преподавателя английского" },
-    { t: "Квалификация", s: "КФУ им. В. И. Вернадского" },
-    { t: "Повышение квалификации", s: "ССГУ им. К.Л. Хетайгурова · 2023, 2025 · АПКиПП · 2025" },
-  ];
+  grid.className = "certs-grid";
   certs.forEach((c) => {
-    const el = document.createElement("div");
-    el.className = "stat-card";
-    el.innerHTML = `<b style="font-size:16px;line-height:1.35">${c.t}</b><span>${c.s}</span>`;
-    grid.appendChild(el);
+    const card = document.createElement("article");
+    card.className = "cert-card";
+    card.innerHTML = `
+      <div class="cert-card__scan"><img src="${c.img}" alt="${c.alt}" loading="lazy" /></div>
+      <div class="cert-card__body">
+        <h3 class="cert-card__title">${c.title}</h3>
+        <p class="cert-card__meta">${c.meta}</p>
+        <p class="cert-card__text">${c.text}</p>
+      </div>
+    `;
+    const scan = card.querySelector(".cert-card__scan");
+    scan.addEventListener("click", () => scan.classList.toggle("is-zoomed"));
+    grid.appendChild(card);
   });
   view.appendChild(grid);
 
-  const t2 = document.createElement("h2");
-  t2.className = "section-title";
-  t2.textContent = "Принципы школы Olesya.English";
-  view.appendChild(t2);
+  const t3 = document.createElement("h2");
+  t3.className = "section-title";
+  t3.textContent = "Принципы школы Olesya.English";
+  view.appendChild(t3);
 
   const principles = document.createElement("div");
   principles.className = "profile-grid";
@@ -319,7 +336,7 @@ function renderAbout() {
     const el = document.createElement("div");
     el.className = "stat-card";
     el.innerHTML = `<div style="font-size:26px;margin-bottom:6px">${c.icon}</div><b style="font-size:15px">${c.t}</b><span>${c.s}</span>`;
-    grid.appendChild(el);
+    principles.appendChild(el);
   });
   view.appendChild(principles);
 }
