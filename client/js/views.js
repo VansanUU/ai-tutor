@@ -19,7 +19,7 @@ export function renderRoute(route, navigate) {
   if (route.name === "home") renderHome(navigate);
   else if (route.name === "module") renderModule(route.id, navigate);
   else if (route.name === "profile") renderProfile(navigate);
-  else if (route.name === "about") renderAbout();
+  else if (route.name === "about") renderAbout(navigate);
 }
 
 function heroBlock(navigate) {
@@ -279,7 +279,7 @@ function closeLightbox() {
     lightboxEl.querySelector(".lightbox__stage").style.backgroundImage = "";
   }
 }
-function renderAbout() {
+function renderAbout(navigate) {
   view.innerHTML = "";
 
   const back = document.createElement("button");
