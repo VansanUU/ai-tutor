@@ -306,7 +306,7 @@ function renderAbout() {
     const card = document.createElement("article");
     card.className = "cert-card";
     card.innerHTML = `
-      <div class="cert-card__scan"><img src="${c.img}" alt="${c.alt}" loading="lazy" /></div>
+      <div class="cert-card__scan" style="background-image:url('')" data-full="${c.img}" title="${c.alt}"><img src="${c.img}" alt="" loading="lazy" draggable="false" oncontextmenu="return false" style="opacity:0;pointer-events:none" /></div>
       <div class="cert-card__body">
         <h3 class="cert-card__title">${c.title}</h3>
         <p class="cert-card__meta">${c.meta}</p>
@@ -314,7 +314,18 @@ function renderAbout() {
       </div>
     `;
     const scan = card.querySelector(".cert-card__scan");
-    scan.addEventListener("click", () => scan.classList.toggle("is-zoomed"));
+    scan.addEventListener("click", () => {
+      if (scan.classList.contains("is-zoomed")) {
+        scan.classList.remove("is-zoomed");
+        scan.style.removeProperty("background-image");
+      } else {
+        // Закрываем все открытые прежде
+        view.querySelectorAll(".cert-card__scan.is-zoomed").forEach((z) => { z.classList.remove("is-zoomed"); z.style.removeProperty("background-image"); });
+        scan.style.setProperty("background-image", `url("${scan.dataset.full}")`);
+        scan.classList.add("is-zoomed");
+      }
+    });
+    scan.addEventListener("contextmenu", (e) => e.preventDefault());
     grid.appendChild(card);
   });
   view.appendChild(grid);
