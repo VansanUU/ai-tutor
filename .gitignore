@@ -12,3 +12,4 @@ data/
 # ── Служебное ──
 .DS_Store
 Thumbs.db
+db.mjs
