@@ -1,0 +1,106 @@
+{
+  "version": "1.0",
+  "owner": "Олеся Чернявская",
+  "brand": "Olesya.English",
+  "principles": [
+    {
+      "id": "theory-first",
+      "title": "От теории к практике",
+      "text": "Каждая тема начинается с правила и сразу закрепляется заданиями в формате экзамена. Нельзя переходить к практике без понимания правила."
+    },
+    {
+      "id": "error-analysis",
+      "title": "Разбор каждой ошибки",
+      "text": "Каждая ошибка — данные для тренировки. Ученику всегда объясняется, почему ответ неверный, и какая логика рассуждения правильная."
+    },
+    {
+      "id": "vocab-repeat",
+      "title": "Лексика на повторе",
+      "text": "Слова возвращаются до полного закрепления: карточки, сопоставления, эссе. Составление собственных предложений с новым словом ускоряет запоминание."
+    },
+    {
+      "id": "exam-format",
+      "title": "Формат ЕГЭ",
+      "text": "Задания повторяют структуру экзамена: тесты, пропуски, эссе с linking words. Готовим к формату с первого дня."
+    }
+  ],
+  "grammar": [
+    {
+      "id": "present-perfect-vs-past-simple",
+      "topic": "Present Perfect vs Past Simple",
+      "keywords": ["present perfect", "past simple", "have been", "was", "this week", "yesterday", "already", "just", "yet", "since", "for", "времена", "перфект"],
+      "rule": "Present Perfect (have/has + V3) — результат к настоящему моменту или период, который не закончился (this week, today). Past Simple — законченное действие с указанием времени (yesterday, last year, in 2010).",
+      "examples": [
+        "I have already seen the doctor. (результат к сейчас)",
+        "I saw the doctor yesterday. (законченное время)",
+        "I have been to the gym twice this week. (незаконченный период)"
+      ],
+      "markers": { "present_perfect": ["already", "just", "yet", "ever", "never", "since", "for", "this week", "today"], "past_simple": ["yesterday", "last", "ago", "in 2010", "when"] }
+    },
+    {
+      "id": "modal-verbs",
+      "topic": "Модальные глаголы must / have to / should",
+      "keywords": ["must", "have to", "should", "mustnt", "модальные", "должен", "совет"],
+      "rule": "must — сильная необходимость или запрет (mustn't = запрещено); have to — необходимость из обстоятельств; should — совет, рекомендация.",
+      "examples": [
+        "You must hand in the essay on time. (требование)",
+        "I have to revise for the exam. (обстоятельства)",
+        "You should start revising early. (совет)"
+      ]
+    },
+    {
+      "id": "future-forms",
+      "topic": "Future Simple vs be going to vs Present Continuous",
+      "keywords": ["will", "going to", "future", "будущее", "предсказание", "план"],
+      "rule": "will + V1 — спонтанное решение или предсказание; be going to — план или очевидный признак будущего; Present Continuous — личная договорённость на будущее.",
+      "examples": [
+        "Technology will change education. (предсказание)",
+        "Look at those clouds — it is going to rain. (признак)",
+        "I am meeting the tutor tomorrow. (договорённость)"
+      ]
+    },
+    {
+      "id": "articles-geography",
+      "topic": "Артикли с географическими названиями",
+      "keywords": ["the", "article", "артикль", "geography", "netherlands", "alps", "озеро", "горы"],
+      "rule": "the — реки, океаны, горные цепи, группы островов, страны-исключения (the Netherlands, the USA, the UK). Нулевой артикль — континенты, большинство стран, города, отдельные горы и озёра (Europe, Lake Baikal, Elbrus).",
+      "examples": ["the Volga, the Alps, the Netherlands", "Europe, Lake Baikal, Elbrus"]
+    }
+  ],
+  "essay": [
+    {
+      "id": "essay-structure",
+      "topic": "Структура эссе ЕГЭ",
+      "keywords": ["эссе", "essay", "структура", "письмо", "opinion", "мнение"],
+      "rule": "Структура: 1) введение с мнением, 2) два аргумента с примерами, 3) вывод. Каждый абзац — один тезис. Эксперт ищет логику, а не объём.",
+      "min_words": 40
+    },
+    {
+      "id": "linking-words",
+      "topic": "Linking words (слова-связки)",
+      "keywords": ["linking", "however", "moreover", "in conclusion", "связки", "клише", "сочеты"],
+      "rule": "Linking words дают баллы по критерию K1: however (противопоставление), moreover (дополнение), in my opinion / I believe (мнение), firstly / secondly (перечисление), for example (пример), in conclusion (вывод), on the one hand / on the other hand (сопоставление).",
+      "tip": "Отсутствие связок — типичная ошибка, снижающая балл. Учите готовые конструкции."
+    },
+    {
+      "id": "essay-common-mistakes",
+      "topic": "3 ошибки в «Письме»",
+      "keywords": ["ошибки", "письмо", "калька", "перевод", "mistakes"],
+      "rule": "1) Нет структуры «мнение → аргумент → пример». 2) Нет linking words. 3) Дословный перевод с русского (кальки типа «I very like it»). Учить готовые английские конструкции, не переводить дословно."
+    }
+  ],
+  "exam": {
+    "criteria": [
+      { "id": "k1", "name": "K1 — Содержание", "brief": "Решение коммуникативной задачи, объём, стиль" },
+      { "id": "k2", "name": "K2 — Организация текста", "brief": "Логичность, средства логической связи, деление на абзацы" },
+      { "id": "k3", "name": "K3 — Лексика", "brief": "Словарный запас соответствует уровню и задаче" },
+      { "id": "k4", "name": "K4 — Грамматика", "brief": "Грамматические конструкции без ошибок, мешающих пониманию" }
+    ],
+    "expert_note": "Как эксперт по проверке работ ЕГЭ (АПКиПП 2025) знаю, как экзамен выглядит изнутри: баллы дают структура, связки и отсутствие калек с русского."
+  },
+  "owner_facts": {
+    "credentials": "Филолог, кандидат филологических наук (дисс. совет КФУ и СОГУ, 2026), старший преподаватель КФУ им. В. И. Вернадского",
+    "experience": "20+ лет преподаю английский, готовлю к экзаменам от ОГЭ до IELTS и TOEFL",
+    "education": ["ТНУ им. В. И. Вернадского, диплом филолога, 2003", "МГИМО, повышение квалификации, 2017", "TESOL/TEFL", "КФУ, ССГУ 2023/2025, АПКиПП 2025 (эксперт ЕГЭ)"]
+  }
+}
