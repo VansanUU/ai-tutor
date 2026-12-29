@@ -77,14 +77,26 @@ router.post("/chat", async (req, res) => {
       }
       messages.push({ role: "user", content: String(question) });
 
-      const r = await fetch(AI_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${AI_API_KEY}`,
-        },
-        body: JSON.stringify({ model: AI_MODEL, messages }),
-      });
+      // Ретрай: Kaspersky/AV иногда рвёт TLS-соединение — пробуем до 2 раз
+      let r;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          r = await fetch(AI_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${AI_API_KEY}`,
+            },
+            body: JSON.stringify({ model: AI_MODEL, messages }),
+            signal: AbortSignal.timeout(45000),
+          });
+          break;
+        } catch (e) {
+          console.error(`LLM fetch attempt ${attempt} failed:`, e.cause?.code || e.message);
+          if (attempt === 2) throw e;
+          await new Promise((res) => setTimeout(res, 800));
+        }
+      }
       if (r.ok) {
         const data = await r.json();
         const text =
@@ -92,6 +104,9 @@ router.post("/chat", async (req, res) => {
           data.content?.[0]?.text ||
           data.message?.content;
         if (text) return res.json({ answer: text, source: "llm", rag: rag.used });
+      } else {
+        const errBody = await r.text().catch(() => "");
+        console.error(`LLM HTTP ${r.status}:`, errBody.slice(0, 200));
       }
     } catch (e) {
       console.error("LLM request failed, fallback to local:", e.message);
